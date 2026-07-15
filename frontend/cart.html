@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — Karibu Skin</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">Karibu Skin <span class="mono">Nairobi &middot; Est. 2024</span></a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/products.html">Shop</a>
+      <a href="/cart.html" class="cart-link">Cart <span class="cart-count" id="cart-count" style="display:none;">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Your cart</h2>
+    <div id="cart-body">
+      <p class="mono">Loading cart…</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Karibu Skin. Formulated and dispatched from Nairobi, Kenya.</span>
+    <span class="mono">hello@karibuskin.example</span>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script>
+  const body = document.getElementById("cart-body");
+
+  async function render() {
+    const cart = await api.getCart();
+    if (cart.items.length === 0) {
+      body.innerHTML = `
+        <div class="empty-state">
+          <p>Your cart is empty.</p>
+          <a href="/products.html" class="btn" style="margin-top:12px;">Browse products</a>
+        </div>`;
+      return;
+    }
+
+    body.innerHTML = `
+      <table class="cart-table">
+        <thead>
+          <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Line total</th><th></th></tr>
+        </thead>
+        <tbody>
+          ${cart.items.map((item) => `
+            <tr data-id="${item.id}">
+              <td><a href="/product.html?id=${item.id}">${item.name}</a></td>
+              <td class="mono">$${item.price_usd.toFixed(2)}</td>
+              <td><input type="number" class="qty-input" value="${item.quantity}" min="1" max="${item.stock}" data-id="${item.id}"></td>
+              <td class="mono">$${item.line_total_usd.toFixed(2)}</td>
+              <td><button class="remove-link" data-id="${item.id}">Remove</button></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+      <div class="summary-box">
+        <div class="summary-row"><span>Subtotal</span><span class="mono">$${cart.subtotal_usd.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Shipping</span><span class="mono">calculated at checkout</span></div>
+        <a href="/checkout.html" class="btn" style="width:100%; justify-content:center; margin-top:8px;">Proceed to checkout</a>
+      </div>`;
+
+    body.querySelectorAll(".qty-input").forEach((input) => {
+      input.addEventListener("change", async (e) => {
+        const id = e.target.dataset.id;
+        const qty = parseInt(e.target.value, 10) || 1;
+        await api.updateCartItem(id, qty);
+        await render();
+        await refreshCartBadge();
+      });
+    });
+
+    body.querySelectorAll(".remove-link").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const id = e.target.dataset.id;
+        await api.removeCartItem(id);
+        await render();
+        await refreshCartBadge();
+      });
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>

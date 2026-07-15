@@ -1,0 +1,495 @@
+/* =========================================================================
+   KARIBU SKIN — design tokens
+   Concept: an apothecary dossier. Each product is presented like a lab
+   specimen label — INCI ingredient names, a mono "LOT" code, hairline
+   rules — rather than a glossy cosmetics-ad look. The palette is a cool
+   herbal stone (not cream), sage, and a warm ochre accent (not terracotta).
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg:        #EFF1EA;
+  --paper:     #FBFBF8;
+  --ink:       #1C2418;
+  --ink-soft:  #4B5245;
+  --sage:      #7C9070;
+  --sage-dark: #5C7050;
+  --amber:     #C97A3D;
+  --rose:      #B5566B;
+  --line:      #D7D9CD;
+  --radius:    3px;
+  --max-w:     1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  margin: 0 0 .4em;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+
+a { color: inherit; }
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: .02em;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- header / nav ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.brand {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand .mono {
+  font-size: .6rem;
+  color: var(--sage-dark);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.main-nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  font-size: .95rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+
+.main-nav a:hover, .main-nav a:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--amber);
+}
+
+.cart-link {
+  position: relative;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -16px;
+  background: var(--amber);
+  color: var(--paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .65rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- buttons / forms ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 600;
+  font-size: .95rem;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .12s ease, background .12s ease;
+}
+
+.btn:hover { background: var(--sage-dark); border-color: var(--sage-dark); }
+.btn:active { transform: translateY(1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+.btn-amber { background: var(--amber); border-color: var(--amber); }
+.btn-amber:hover { background: #B06A30; border-color: #B06A30; }
+
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 500;
+  margin: 14px 0 6px;
+  color: var(--ink-soft);
+}
+
+input, select, textarea {
+  width: 100%;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 1rem;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--sage);
+  outline-offset: 1px;
+  border-color: var(--sage);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: 72px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--sage-dark);
+  margin-bottom: 14px;
+}
+
+.hero p.lede {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin-bottom: 26px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-specimen {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+}
+
+.hero-specimen .mono { font-size: .7rem; color: var(--ink-soft); }
+.hero-specimen h3 { margin-top: 10px; }
+.specimen-swatch {
+  width: 100%;
+  height: 120px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--sage), var(--amber));
+}
+
+/* ---------- signature: worldwide shipping route strip ---------- */
+
+.route-strip {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.route-strip .wrap > p.mono {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--sage-dark);
+  margin-bottom: 18px;
+}
+
+.route-line {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.route-stop {
+  flex: none;
+  text-align: center;
+  min-width: 92px;
+}
+
+.route-stop .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin: 0 auto 8px;
+}
+
+.route-stop.origin .dot { background: var(--ink); width: 14px; height: 14px; }
+
+.route-stop .mono { font-size: .68rem; color: var(--ink-soft); display: block; }
+.route-stop strong { font-size: .85rem; }
+
+.route-connector {
+  flex: 1 1 40px;
+  height: 1px;
+  background-image: linear-gradient(to right, var(--ink-soft) 40%, transparent 0%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  margin: 0 6px;
+  min-width: 24px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* ---------- product grid ---------- */
+
+.section { padding: 56px 0; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.section-head p { color: var(--ink-soft); margin: 0; }
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.filters select, .filters input { width: auto; min-width: 200px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: var(--sage); transform: translateY(-2px); }
+
+.card-swatch {
+  height: 96px;
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+
+.card .lot { font-size: .65rem; color: var(--ink-soft); margin-bottom: 6px; }
+.card .category-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--sage-dark);
+  border: 1px solid var(--sage);
+  border-radius: 20px;
+  padding: 2px 9px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.card h3 { margin-bottom: 6px; }
+.card .desc { color: var(--ink-soft); font-size: .88rem; flex: 1; margin-bottom: 14px; }
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+}
+
+.price { font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+
+/* ---------- product detail (dossier) ---------- */
+
+.dossier {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 48px;
+}
+
+.dossier-visual .card-swatch { height: 340px; margin-bottom: 0; }
+
+.dossier-body .lot { margin-bottom: 10px; }
+
+.ingredient-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.ingredient-list li {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .72rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+
+.qty-row { display: flex; align-items: center; gap: 14px; margin: 20px 0; }
+.qty-row input { width: 70px; text-align: center; }
+
+/* ---------- cart / checkout ---------- */
+
+.cart-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+.cart-table th, .cart-table td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+}
+.cart-table th { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; text-transform: uppercase; color: var(--ink-soft); }
+.cart-table input[type="number"] { width: 64px; }
+
+.remove-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .75rem;
+  color: var(--rose);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.summary-box {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 22px;
+  max-width: 340px;
+  margin-left: auto;
+}
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: .95rem; }
+.summary-row.total { font-weight: 700; font-size: 1.1rem; border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px; }
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 48px;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.confirmation {
+  border: 1px solid var(--sage);
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  margin-top: 48px;
+  color: var(--ink-soft);
+  font-size: .85rem;
+}
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 760px) {
+  .hero .wrap, .dossier, .checkout-grid { grid-template-columns: 1fr; }
+  .main-nav { gap: 16px; }
+  .summary-box { max-width: none; margin-left: 0; }
+}
+
+/* accessibility: visible focus ring everywhere */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

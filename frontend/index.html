@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karibu Skin — Skincare, shipped worldwide from Nairobi</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">Karibu Skin <span class="mono">Nairobi &middot; Est. 2024</span></a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/products.html">Shop</a>
+      <a href="/cart.html" class="cart-link">Cart <span class="cart-count" id="cart-count" style="display:none;">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hero-eyebrow mono">Botanical skincare · Ships to 120+ countries</p>
+      <h1>Skincare formulated from East African botanicals, dispatched worldwide.</h1>
+      <p class="lede">Karibu means "welcome" in Swahili. Every serum, cream, and mask on this shelf is dosed with the ingredient list on the label — no proprietary blends hiding what's inside.</p>
+      <div class="hero-actions">
+        <a href="/products.html" class="btn">Shop the collection</a>
+        <a href="#route" class="btn btn-outline">See where we ship</a>
+      </div>
+    </div>
+    <div class="hero-specimen">
+      <div class="specimen-swatch"></div>
+      <p class="mono">LOT NO. 0001 — FEATURED</p>
+      <h3>Hibiscus Glow Vitamin C Serum</h3>
+      <p style="color:var(--ink-soft); font-size:.9rem;">15% stabilised vitamin C, brightening and fading dark spots in 4–6 weeks.</p>
+    </div>
+  </div>
+</section>
+
+<section class="route-strip" id="route">
+  <div class="wrap">
+    <p class="mono">Worldwide dispatch</p>
+    <div class="route-line">
+      <div class="route-stop origin">
+        <div class="dot"></div>
+        <strong>Nairobi</strong>
+        <span class="mono">warehouse</span>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="dot"></div>
+        <strong>East Africa</strong>
+        <span class="mono">3–5 days</span>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="dot"></div>
+        <strong>Africa</strong>
+        <span class="mono">5–7 days</span>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="dot"></div>
+        <strong>Europe</strong>
+        <span class="mono">6–9 days</span>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="dot"></div>
+        <strong>Americas</strong>
+        <span class="mono">7–10 days</span>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="dot"></div>
+        <strong>Asia-Pacific</strong>
+        <span class="mono">6–12 days</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Featured specimens</h2>
+        <p>A rotating shelf of what's leaving the warehouse fastest this month.</p>
+      </div>
+      <a href="/products.html" class="btn btn-outline">View all products</a>
+    </div>
+    <div class="grid" id="featured-grid">
+      <p class="mono">Loading products…</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Karibu Skin. Formulated and dispatched from Nairobi, Kenya.</span>
+    <span class="mono">hello@karibuskin.example</span>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script>
+  async function loadFeatured() {
+    const grid = document.getElementById("featured-grid");
+    try {
+      const products = await api.listProducts();
+      const featured = products.slice(0, 4);
+      grid.innerHTML = featured.map(productCardHTML).join("");
+    } catch (e) {
+      grid.innerHTML = `<p class="mono">Couldn't load products — is the Flask server running?</p>`;
+    }
+  }
+
+  function productCardHTML(p) {
+    return `
+      <a class="card" href="/product.html?id=${p.id}">
+        <div class="card-swatch" style="background:${p.accent_color}"></div>
+        <p class="lot mono">LOT NO. ${String(p.id).padStart(4, "0")}</p>
+        <span class="category-tag">${p.category}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.description}</p>
+        <div class="card-foot">
+          <span class="price">$${p.price_usd.toFixed(2)}</span>
+          <span class="mono" style="font-size:.75rem;">${p.stock} in stock</span>
+        </div>
+      </a>`;
+  }
+
+  loadFeatured();
+</script>
+</body>
+</html>

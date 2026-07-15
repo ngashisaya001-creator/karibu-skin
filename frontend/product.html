@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Karibu Skin</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">Karibu Skin <span class="mono">Nairobi &middot; Est. 2024</span></a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/products.html">Shop</a>
+      <a href="/cart.html" class="cart-link">Cart <span class="cart-count" id="cart-count" style="display:none;">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap" id="dossier-wrap">
+    <p class="mono">Loading product…</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Karibu Skin. Formulated and dispatched from Nairobi, Kenya.</span>
+    <span class="mono">hello@karibuskin.example</span>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const productId = params.get("id");
+  const wrap = document.getElementById("dossier-wrap");
+
+  async function init() {
+    if (!productId) {
+      wrap.innerHTML = `<p class="mono">No product selected. <a href="/products.html">Back to shop.</a></p>`;
+      return;
+    }
+    try {
+      const p = await api.getProduct(productId);
+      wrap.innerHTML = `
+        <div class="dossier">
+          <div class="dossier-visual">
+            <div class="card-swatch" style="background:${p.accent_color}"></div>
+          </div>
+          <div class="dossier-body">
+            <p class="lot mono">LOT NO. ${String(p.id).padStart(4, "0")} &middot; ${p.stock} IN STOCK</p>
+            <span class="category-tag">${p.category}</span>
+            <h1>${p.name}</h1>
+            <p style="color:var(--ink-soft);">${p.description}</p>
+            <p class="mono" style="font-size:.75rem; text-transform:uppercase; color:var(--sage-dark);">Best for: ${p.skin_type}</p>
+            <ul class="ingredient-list">
+              ${p.ingredients.map((i) => `<li>${i}</li>`).join("")}
+            </ul>
+            <h3 class="price" style="font-family:'IBM Plex Mono', monospace;">$${p.price_usd.toFixed(2)}</h3>
+            <div class="qty-row">
+              <label style="margin:0;">Quantity</label>
+              <input type="number" id="qty-input" value="1" min="1" max="${p.stock}">
+              <button class="btn btn-amber" id="add-btn">Add to cart</button>
+            </div>
+            <p class="mono" id="add-feedback" style="font-size:.8rem; color:var(--sage-dark); display:none;">Added to cart.</p>
+          </div>
+        </div>`;
+
+      document.getElementById("add-btn").addEventListener("click", async () => {
+        const qty = parseInt(document.getElementById("qty-input").value, 10) || 1;
+        await api.addToCart(p.id, qty);
+        await refreshCartBadge();
+        const feedback = document.getElementById("add-feedback");
+        feedback.style.display = "block";
+        setTimeout(() => (feedback.style.display = "none"), 2500);
+      });
+    } catch (e) {
+      wrap.innerHTML = `<p class="mono">Product not found. <a href="/products.html">Back to shop.</a></p>`;
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>
