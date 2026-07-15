@@ -1,0 +1,15 @@
+[
+  {"code": "KE", "name": "Kenya", "zone": "Home", "shipping_fee_usd": 2.50, "eta_days": "1-2"},
+  {"code": "UG", "name": "Uganda", "zone": "East Africa", "shipping_fee_usd": 6.00, "eta_days": "3-5"},
+  {"code": "TZ", "name": "Tanzania", "zone": "East Africa", "shipping_fee_usd": 6.00, "eta_days": "3-5"},
+  {"code": "RW", "name": "Rwanda", "zone": "East Africa", "shipping_fee_usd": 6.50, "eta_days": "3-5"},
+  {"code": "NG", "name": "Nigeria", "zone": "Africa", "shipping_fee_usd": 9.00, "eta_days": "5-7"},
+  {"code": "ZA", "name": "South Africa", "zone": "Africa", "shipping_fee_usd": 9.00, "eta_days": "5-7"},
+  {"code": "GB", "name": "United Kingdom", "zone": "International", "shipping_fee_usd": 14.00, "eta_days": "6-9"},
+  {"code": "DE", "name": "Germany", "zone": "International", "shipping_fee_usd": 14.00, "eta_days": "6-9"},
+  {"code": "US", "name": "United States", "zone": "International", "shipping_fee_usd": 16.00, "eta_days": "7-10"},
+  {"code": "CA", "name": "Canada", "zone": "International", "shipping_fee_usd": 16.00, "eta_days": "7-10"},
+  {"code": "AE", "name": "United Arab Emirates", "zone": "International", "shipping_fee_usd": 13.00, "eta_days": "5-8"},
+  {"code": "IN", "name": "India", "zone": "International", "shipping_fee_usd": 12.00, "eta_days": "6-9"},
+  {"code": "AU", "name": "Australia", "zone": "International", "shipping_fee_usd": 18.00, "eta_days": "8-12"}
+]
